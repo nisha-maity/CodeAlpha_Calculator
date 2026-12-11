@@ -1,0 +1,304 @@
+
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Body Styling */
+body {
+    font-family: 'Inter', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(71, 85, 125, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(184, 111, 67, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #111827,
+            #1c2333,
+            #10141e
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 25px;
+}
+
+
+/* Calculator Container */
+.calculator {
+    width: 370px;
+    padding: 28px;
+
+    background-color: #252525;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.35),
+        0 2px 8px rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+
+/* Heading */
+.calculator h1 {
+    color: #f5f5f5;
+    text-align: center;
+
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    margin-bottom: 24px;
+}
+
+
+/* Display Container */
+.display-container {
+    width: 100%;
+    padding: 12px 15px;
+
+    background-color: #181818;
+
+    border: 1px solid #383838;
+    border-radius: 12px;
+
+    margin-bottom: 22px;
+}
+
+
+/* Previous Calculation */
+#previous {
+    min-height: 22px;
+
+    color: #999999;
+
+    font-size: 14px;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Main Display */
+#display {
+    width: 100%;
+    height: 45px;
+
+    background: transparent;
+    color: #ffffff;
+
+    border: none;
+    outline: none;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+
+    text-align: right;
+}
+
+
+/* Button Grid */
+.buttons {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+}
+
+
+/* General Button Styling */
+.buttons button {
+    height: 58px;
+
+    background-color: #383838;
+    color: #f5f5f5;
+
+    border: 1px solid #454545;
+    border-radius: 12px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+
+/* Button Hover */
+.buttons button:hover {
+    background-color: #4a4a4a;
+    transform: translateY(-2px);
+}
+
+
+/* Button Click */
+.buttons button:active {
+    transform: scale(0.96);
+}
+
+
+/* Special Buttons */
+.buttons .special {
+    background-color: #505050;
+    color: #f0b58e;
+}
+
+
+/* Special Button Hover */
+.buttons .special:hover {
+    background-color: #606060;
+}
+
+
+/* Operator Buttons */
+.buttons .operator {
+    background-color: #b86f43;
+    color: white;
+
+    border-color: #b86f43;
+}
+
+
+/* Operator Hover */
+.buttons .operator:hover {
+    background-color: #ca8053;
+}
+
+
+/* Equal Button */
+.buttons .equal {
+    grid-column: span 2;
+
+    background-color: #d18a5b;
+    color: #202020;
+
+    font-weight: 700;
+
+    border-color: #d18a5b;
+}
+
+
+/* Equal Button Hover */
+.buttons .equal:hover {
+    background-color: #e29b6c;
+}
+
+
+/* History Section */
+.history-container {
+    margin-top: 25px;
+    padding-top: 18px;
+
+    border-top: 1px solid #444444;
+}
+
+
+/* History Heading */
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 12px;
+}
+
+
+.history-heading h2 {
+    color: #f0f0f0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+#clear-history {
+    background: none;
+    border: none;
+
+    color: #d18a5b;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+#clear-history:hover {
+    color: #f0b58e;
+}
+
+
+/* History List */
+#history-list {
+    list-style: none;
+
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+
+#history-list li {
+    padding: 9px 5px;
+
+    color: #c5c5c5;
+    font-size: 13px;
+
+    text-align: right;
+
+    border-bottom: 1px solid #383838;
+}
+
+
+/* Empty History */
+#history-list .empty-history {
+    color: #777777;
+    text-align: center;
+
+    border: none;
+}
+
+
+/* Responsive Design */
+@media (max-width: 420px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .calculator {
+        width: 100%;
+        max-width: 370px;
+        padding: 22px;
+    }
+
+    .buttons {
+        gap: 9px;
+    }
+
+    .buttons button {
+        height: 54px;
+    }
+
+}
